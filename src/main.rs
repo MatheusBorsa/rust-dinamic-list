@@ -110,12 +110,7 @@ impl<T> RawVec<T> {
     }
 
     pub fn is_empty(&self) -> bool {
-        unsafe {
-            for i in 0..self.len {
-                ptr::drop_in_place(self.ptr.add(i));
-            }
-        }
-        return self.len == 0;
+        self.len == 0
     }
 
     pub fn iter(&self) -> RawVecIter<T> {
